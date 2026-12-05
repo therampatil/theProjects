@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jui & Modak — Our Story</title>
+  <meta name="description" content="A beautiful timeline of our WhatsApp conversations — Jui & Modak's love story." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Dancing+Script:wght@400;600;700&family=Great+Vibes&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <!-- Floating hearts background -->
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <!-- Password Gate Screen -->
+  <div class="pw-gate" id="pwGate">
+    <div class="pw-gate-card">
+      <div class="pw-gate-icon">💌</div>
+      <h2 class="pw-gate-title">Our Secret Diary</h2>
+      <p class="pw-gate-subtitle">A private place for Jui & Modak.<br>Enter the password to unlock.</p>
+      
+      <div class="pw-input-wrap">
+        <span class="pw-input-icon">🔒</span>
+        <input type="password" class="pw-input" id="pwInput" placeholder="Password..." autocomplete="off" />
+        <button class="pw-submit" id="pwSubmit">Unlock</button>
+      </div>
+      <p class="pw-error hidden" id="pwError">Wrong password, try again 💔</p>
+    </div>
+  </div>
+
+  <!-- Landing / Hero Screen -->
+  <div class="landing" id="landing">
+    <div class="landing-content">
+      <div class="landing-emoji">💕</div>
+      <h1 class="landing-title">Jui & Modak</h1>
+      <p class="landing-subtitle">Our Story</p>
+      <p class="landing-date">26 January 2026 — Forever</p>
+
+      <!-- Live Together Counter -->
+      <div class="counter-wrap">
+        <p class="counter-label">Together for</p>
+        <div class="counter-blocks">
+          <div class="counter-block">
+            <span class="counter-val" id="cDays">000</span>
+            <span class="counter-unit">Days</span>
+          </div>
+          <div class="counter-sep">:</div>
+          <div class="counter-block">
+            <span class="counter-val" id="cHours">00</span>
+            <span class="counter-unit">Hours</span>
+          </div>
+          <div class="counter-sep">:</div>
+          <div class="counter-block">
+            <span class="counter-val" id="cMins">00</span>
+            <span class="counter-unit">Mins</span>
+          </div>
+          <div class="counter-sep">:</div>
+          <div class="counter-block">
+            <span class="counter-val" id="cSecs">00</span>
+            <span class="counter-unit">Secs</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="landing-btn" id="enterBtn">
+        <span>Open Our Story</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== CALENDAR HOME PAGE ===== -->
+  <div class="cal-home hidden" id="calHome">
+    <header class="cal-home-header">
+      <div class="cal-home-brand">
+        <span class="cal-home-icon">💌</span>
+        <div>
+          <h1 class="cal-home-title">Our Story</h1>
+          <p class="cal-home-sub">Every day, a memory</p>
+        </div>
+      </div>
+      <div class="cal-home-nav">
+        <button class="nav-btn active" id="navCalBtn">Calendar</button>
+        <button class="nav-btn" id="navSpecialBtn">Special Days</button>
+      </div>
+      <button class="cal-open-chat-btn" id="openChatBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Open Chat View</span>
+      </button>
+    </header>
+
+    <section class="special-days-wrap hidden" id="specialDaysWrap">
+      <h2 class="special-days-title">Special Days ✨</h2>
+      <div class="special-days-container" id="specialDaysContainer">
+        <!-- Special day cards render here -->
+      </div>
+    </section>
+
+    <div class="cal-body" id="calBody">
+      <!-- Months render here -->
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div class="app hidden" id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <span class="sidebar-emoji">💌</span>
+          <div>
+            <h2 class="sidebar-title">Our Chats</h2>
+            <p class="sidebar-count" id="dateCount">0 conversations</p>
+          </div>
+        </div>
+        <button class="sidebar-toggle" id="sidebarClose" aria-label="Close sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="sidebar-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="searchInput" placeholder="Search messages..." />
+      </div>
+      <div class="sidebar-dates" id="dateList">
+        <!-- Dates populate here -->
+      </div>
+      <div class="sidebar-stats" id="sidebarStats">
+        <!-- Stats populate here -->
+      </div>
+    </aside>
+
+    <!-- Chat Area -->
+    <main class="chat-area" id="chatArea">
+      <!-- Top bar -->
+      <div class="chat-topbar">
+        <button class="back-btn" id="backToCalBtn" aria-label="Back to calendar" title="Back to Calendar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <button class="menu-btn" id="menuBtn" aria-label="Open sidebar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+        <div class="chat-topbar-info">
+          <div class="chat-topbar-avatar">🌸</div>
+          <div>
+            <h3 class="chat-topbar-name" id="chatTitle">Select a date</h3>
+            <p class="chat-topbar-status" id="chatSubtitle">Choose a conversation from the sidebar</p>
+          </div>
+        </div>
+        <!-- Love letter button (only shows when a date is selected) -->
+        <button class="letter-btn hidden" id="letterBtn" aria-label="Open love letter" title="A message for you 💌">
+          💌
+          <span class="letter-btn-text">For You</span>
+        </button>
+      </div>
+
+      <!-- Empty state -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-illustration">
+          <div class="empty-phone">
+            <div class="empty-phone-screen">
+              <div class="empty-bubble left"></div>
+              <div class="empty-bubble right"></div>
+              <div class="empty-bubble left short"></div>
+              <div class="empty-bubble right short"></div>
+            </div>
+          </div>
+        </div>
+        <h3>Pick a date to relive the moment ✨</h3>
+        <p>Every message tells a part of our story</p>
+      </div>
+
+      <!-- Messages container -->
+      <div class="messages-container hidden" id="messagesContainer">
+        <div class="messages" id="messages">
+          <!-- Messages populate here -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Love Letter Modal -->
+  <div class="letter-modal-backdrop hidden" id="letterBackdrop">
+    <div class="letter-modal" id="letterModal">
+      <button class="letter-modal-close" id="letterClose">✕</button>
+      <div class="letter-modal-inner">
+        <div class="letter-seal">💌</div>
+        <p class="letter-from">A message from Modak</p>
+        <div class="letter-divider"></div>
+        <div class="letter-body" id="letterBody"></div>
+        <p class="letter-sign" id="letterSign">— Modak 💕</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Special Day Note Modal -->
+  <div class="special-note-backdrop hidden" id="specialNoteBackdrop">
+    <div class="special-note-card" id="specialNoteCard">
+      <button class="special-note-close" id="specialNoteClose">✕</button>
+      <div class="special-note-inner">
+        <div class="special-note-header">
+          <span class="special-note-icon" id="specialNoteIcon">✨</span>
+          <h2 class="special-note-title" id="specialNoteTitle">Special Day</h2>
+          <p class="special-note-date" id="specialNoteDate">00/00/0000</p>
+        </div>
+        <div class="special-note-body" id="specialNoteBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-spinner">
+      <div class="spinner-heart">💕</div>
+      <p>Loading our story...</p>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>

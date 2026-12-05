@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOM Analytics - Autonomous Data Diagnostics</title>
+    <!-- Premium Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Style Link -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=1.1">
+</head>
+<body>
+    <!-- Abstract Ambient Glow Backgrounds -->
+    <div class="glow-bg glow-purple"></div>
+    <div class="glow-bg glow-indigo"></div>
+
+    <div class="app-container" id="appContainer">
+        <!-- Landing / Upload Interface -->
+        <div class="landing-view" id="landingView">
+            <header class="hero-section">
+                <div class="badge-container">
+                    <span class="premium-badge">⚡ Autonomous Exploratory Data Analysis</span>
+                </div>
+                <h1 class="main-title">TOM <span>Analytics</span></h1>
+                <p class="subtitle">Drop any CSV dataset to instantly generate a portable, high-fidelity glassmorphic exploratory data analysis report in milliseconds.</p>
+            </header>
+
+            <!-- Interactive Glassmorphic Dropzone -->
+            <div class="upload-card glass-panel" id="dropzone">
+                <input type="file" id="fileInput" accept=".csv" style="display: none;">
+                <div class="dropzone-content">
+                    <div class="upload-icon-wrapper">
+                        <svg class="upload-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <h3>Drag & drop your CSV file here</h3>
+                    <p>or <span class="browse-btn" id="browseBtn">browse files</span> from your computer</p>
+                    <span class="file-limits">Supports standard CSV up to 100MB</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic Analyzing Loading State -->
+        <div class="loading-view hidden" id="loadingView">
+            <div class="loading-card glass-panel">
+                <div class="spinner-container">
+                    <div class="gradient-spinner"></div>
+                    <div class="spinner-core"></div>
+                </div>
+                <h2>Analyzing Dataset...</h2>
+                <p class="loading-subtitle">TOM's autonomous engine is executing heavy mathematical computations.</p>
+                
+                <!-- Micro-progress stages -->
+                <div class="progress-checklist">
+                    <div class="checklist-item active" id="stage1">
+                        <span class="check-icon">✓</span>
+                        <span class="check-text">Uploading CSV dataset</span>
+                    </div>
+                    <div class="checklist-item" id="stage2">
+                        <span class="check-icon">✓</span>
+                        <span class="check-text">Data ingestion & automated preprocessing</span>
+                    </div>
+                    <div class="checklist-item" id="stage3">
+                        <span class="check-icon">✓</span>
+                        <span class="check-text">Executing statistical summary engine</span>
+                    </div>
+                    <div class="checklist-item" id="stage4">
+                        <span class="check-icon">✓</span>
+                        <span class="check-text">Generating high-fidelity visualizations</span>
+                    </div>
+                    <div class="checklist-item" id="stage5">
+                        <span class="check-icon">✓</span>
+                        <span class="check-text">Assembling premium glassmorphic report</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Report Screen -->
+        <div class="report-view hidden" id="reportView">
+            <nav class="report-navbar glass-panel">
+                <div class="nav-brand">
+                    <span class="nav-logo">🚀 TOM</span>
+                    <span class="divider">|</span>
+                    <span class="nav-filename" id="navFilename">dataset.csv</span>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn btn-secondary" id="newUploadBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        Upload Another
+                    </button>
+                </div>
+            </nav>
+            <div class="report-iframe-container glass-panel">
+                <iframe id="reportIframe" src="" frameborder="0"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Logic Script -->
+    <script src="{{ url_for('static', filename='main.js') }}?v=1.1"></script>
+</body>
+</html>
