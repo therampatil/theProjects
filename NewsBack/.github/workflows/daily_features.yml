@@ -1,0 +1,71 @@
+name: Daily Features (5:45 AM IST)
+
+# ---------------------------------------------------------------------------
+# Triggers
+# ---------------------------------------------------------------------------
+on:
+  workflow_dispatch:        # manual trigger from the GitHub Actions UI
+  schedule:
+    - cron: '15 0 * * *'    # 00:15 UTC is 5:45 AM IST
+
+# ---------------------------------------------------------------------------
+# Permissions
+# ---------------------------------------------------------------------------
+permissions:
+  contents: read
+
+# ---------------------------------------------------------------------------
+# Jobs
+# ---------------------------------------------------------------------------
+jobs:
+  run-daily-features:
+    name: Headlines + The Divide
+    runs-on: ubuntu-latest
+
+    # One run per day maximum; drop any queued duplicate.
+    concurrency:
+      group: daily-features-pipeline
+      cancel-in-progress: true
+
+    steps:
+      # ---------------------------------------------------------------
+      # 1. Check out repository code
+      # ---------------------------------------------------------------
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ---------------------------------------------------------------
+      # 2. Set up Python
+      # ---------------------------------------------------------------
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      # ---------------------------------------------------------------
+      # 3. Install dependencies
+      # ---------------------------------------------------------------
+      - name: Install dependencies
+        run: pip install --upgrade pip && pip install -r requirements.txt
+
+      # ---------------------------------------------------------------
+      # 4. Run Stages 4-6: Headlines → The Divide
+      #
+      #    Uses NVIDIA API (separate from article quota limits)
+      #
+      #    Required secrets:
+      #      SUPABASE_URL    – your Supabase project URL
+      #      SUPABASE_KEY    – your Supabase anon or service-role key
+      #      NVIDIA_API_KEY  – your NVIDIA NIM API key
+      #
+      #    Each stage has a daily-once guard (DB check) so re-running
+      #    this workflow manually is safe — it will just skip.
+      # ---------------------------------------------------------------
+      - name: Run daily features pipeline (--mode features)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: python main.py --mode features

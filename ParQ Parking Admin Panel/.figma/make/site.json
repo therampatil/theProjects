@@ -1,0 +1,10 @@
+{
+  "description": "An internal admin platform for managing parking authorities and locations, verifying listings, and controlling what drivers discover in the ParQ app.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

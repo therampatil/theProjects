@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>शेतीवैद्य ॲडमिन पोर्टल • ShetiVaidya Admin Dashboard</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand-header">
+        <div class="brand-logo-icon">🌿</div>
+        <div class="brand-text">
+          <div class="brand-title">शेतीवैद्य</div>
+          <div class="brand-subtitle">Admin Portal</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#experts" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span class="nav-text">कृषी तज्ज्ञ (Experts)</span>
+        </a>
+
+        <a href="#coverage" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span class="nav-text">पिक कव्हरेज (Crops)</span>
+        </a>
+
+        <a href="#stats" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          <span class="nav-text">सल्ला आकडेवारी (Logs)</span>
+        </a>
+
+        <a href="#export" id="btnExportJson" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span class="nav-text">डेटा एक्सपोर्ट (Export JSON)</span>
+        </a>
+
+        <a href="#reset" id="btnResetData" class="nav-link" style="color:var(--text-muted);margin-top:auto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+          <span class="nav-text">मूळ डेटा रिसेट (Reset)</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-profile-pill">
+          <div class="admin-avatar">ॲड</div>
+          <div class="admin-info">
+            <div class="admin-name">मुख्य व्यवस्थापक</div>
+            <div class="admin-role">Super Admin</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Navbar -->
+      <header class="top-navbar">
+        <div class="page-title-group">
+          <h1>कृषी तज्ज्ञ व्यवस्थापन (Experts Management)</h1>
+          <p>शेतकऱ्यांशी व्हिडिओ कॉल व थेट चॅटद्वारे जोडण्यासाठी नवीन तज्ज्ञ जोडा व नियंत्रित करा.</p>
+        </div>
+
+        <div class="top-actions">
+          <span id="connectionStatusPill" class="status-pill status-active">
+            <span class="status-dot"></span>
+            <span>REST API Ready</span>
+          </span>
+
+          <button id="btnAddExpert" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span>नवीन तज्ज्ञ जोडा (Add Expert)</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Page Body -->
+      <div class="page-body">
+        
+        <!-- Stats KPI Cards -->
+        <section class="stats-grid" id="stats">
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">एकूण कृषी तज्ज्ञ (Total Experts)</div>
+              <div class="stat-value" id="statTotalExperts">0</div>
+              <div class="stat-meta">✓ सर्व प्रमाणित सल्लागार</div>
+            </div>
+            <div class="stat-icon-wrapper">👨‍🌾</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">सध्या उपलब्ध (Active Now)</div>
+              <div class="stat-value" id="statActiveExperts" style="color:var(--primary)">0</div>
+              <div class="stat-meta">🟢 त्वरित कॉलिंगसाठी तयार</div>
+            </div>
+            <div class="stat-icon-wrapper">📱</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">पिक कव्हरेज (Crop Coverage)</div>
+              <div class="stat-value" id="statCoveragePercent">0/8</div>
+              <div class="stat-meta">🌿 सर्व मुख्य पिके समाविष्ट</div>
+            </div>
+            <div class="stat-icon-wrapper">🌾</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">सरासरी शेतकरी रेटिंग (Rating)</div>
+              <div class="stat-value" id="statAvgRating" style="color:#d97706">4.9 ★</div>
+              <div class="stat-meta">⭐ शेतकऱ्यांचा उत्तम प्रतिसाद</div>
+            </div>
+            <div class="stat-icon-wrapper">⭐</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">पूर्ण झालेले सल्ले (Consultations)</div>
+              <div class="stat-value" id="statTotalConsultations">0</div>
+              <div class="stat-meta">⏱️ किमान ५ मिनिटे • दर ₹१५</div>
+            </div>
+            <div class="stat-icon-wrapper">💬</div>
+          </div>
+        </section>
+
+        <!-- Filters & Search Toolbar -->
+        <section class="toolbar-card" id="experts">
+          <div class="toolbar-top">
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="searchInput" class="search-input" placeholder="नाव, शिक्षण, तज्ज्ञता किंवा मोबाईलने शोधा..." />
+            </div>
+
+            <div class="toolbar-controls">
+              <select id="statusFilterSelect" class="select-dropdown">
+                <option value="all">सर्व स्थिती (All Status)</option>
+                <option value="active">उपलब्ध (Active)</option>
+                <option value="busy">व्यस्त (Busy)</option>
+                <option value="on_leave">सुट्टीवर (On Leave)</option>
+              </select>
+
+              <div class="view-toggle">
+                <button id="btnGridView" class="view-btn active" title="Grid View">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                  <span>Grid</span>
+                </button>
+                <button id="btnTableView" class="view-btn" title="Table View">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                  <span>Table</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Horizontal Crop Filter Chips -->
+          <div class="crop-filter-row" id="cropFiltersRow">
+            <!-- Dynamically populated -->
+          </div>
+        </section>
+
+        <!-- Experts Grid Container -->
+        <section class="experts-grid" id="expertsGrid">
+          <!-- Populated by JS -->
+        </section>
+
+        <!-- Experts Table View Container -->
+        <section class="table-card" id="expertsTableView" style="display:none">
+          <div class="table-responsive">
+            <table class="experts-table">
+              <thead>
+                <tr>
+                  <th>तज्ज्ञांचे नाव (Expert Name)</th>
+                  <th>शिक्षण व तज्ज्ञता (Credentials)</th>
+                  <th>अनुभव (Exp.)</th>
+                  <th>समाविष्ट पिके (Crops)</th>
+                  <th>स्थिती (Status)</th>
+                  <th>रेटिंग</th>
+                  <th>कृती (Actions)</th>
+                </tr>
+              </thead>
+              <tbody id="expertsTableBody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display:none">
+          <div class="empty-icon">🔍</div>
+          <div class="empty-title">कोणतेही कृषी तज्ज्ञ सापडले नाहीत</div>
+          <div class="empty-desc">कृपया शोध शब्द बदलून पहा किंवा वरील "+ नवीन तज्ज्ञ जोडा" बटनावर क्लिक करून नवीन तज्ज्ञ जोडा.</div>
+        </div>
+
+        <!-- Crop Coverage Breakdown Matrix -->
+        <section class="coverage-section" id="coverage">
+          <div class="section-header">
+            <div>
+              <div class="section-title">पिकनिहाय तज्ज्ञ कव्हरेज (Crop-wise Expert Availability)</div>
+              <p style="font-size:12.5px;color:var(--text-secondary)">प्रत्येक पिकासाठी शेतकऱ्यांना तात्काळ मार्गदर्शन उपलब्ध असल्याची खात्री करा.</p>
+            </div>
+          </div>
+
+          <div class="coverage-grid" id="cropCoverageGrid">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Add / Edit Expert Modal -->
+  <div class="modal-overlay" id="expertModal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">नवीन कृषी तज्ज्ञ जोडा (Add New Expert)</h3>
+        <button class="btn-icon" id="btnCloseModal" title="बंद करा">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <form id="expertForm" class="modal-body">
+        
+        <!-- Live Preview Card Inside Form -->
+        <div class="modal-preview-box">
+          <div class="preview-tag">थेट पूर्वावलोकन (Live App Card Preview)</div>
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="expert-avatar" id="previewAvatar" style="width:46px;height:46px;font-size:15px">तज्ज्ञ</div>
+              <div>
+                <div id="previewNameMarathi" style="font-size:15px;font-weight:800;color:var(--text-primary)">तज्ज्ञांचे नाव येथे दिसेल</div>
+                <div id="previewNameEnglish" style="font-size:11.5px;color:var(--text-muted)">Expert Name</div>
+              </div>
+            </div>
+            <span id="previewStatus" class="status-pill status-active">
+              <span class="status-dot"></span>
+              <span>उपलब्ध</span>
+            </span>
+          </div>
+          <div id="previewQualification" style="font-size:12px;font-weight:600;color:var(--primary);margin-bottom:3px">शिक्षण व पात्रता</div>
+          <div id="previewSpecialty" style="font-size:12px;color:var(--text-secondary);margin-bottom:8px">तज्ज्ञता व मार्गदर्शन क्षेत्र</div>
+          <div id="previewCrops" style="display:flex;flex-wrap:wrap;gap:4px">
+            <!-- Selected crops preview -->
+          </div>
+        </div>
+
+        <!-- 1. Personal & Identity -->
+        <div class="form-section-title">
+          <span>👤</span>
+          <span>१. प्राथमिक माहिती (Personal Information)</span>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="inputNameMarathi">तज्ज्ञांचे नाव (मराठी) <span class="req">*</span></label>
+            <input type="text" id="inputNameMarathi" class="form-input" placeholder="उदा. तज्ज्ञ गणेश गायकवाड" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputNameEnglish">नाव (English)</label>
+            <input type="text" id="inputNameEnglish" class="form-input" placeholder="e.g. Dr. Ganesh Gaikwad" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="inputInitials">आद्याक्षरे (Initials - २ ते ३ अक्षरे)</label>
+            <input type="text" id="inputInitials" class="form-input" placeholder="उदा. गगा (रिकामे ठेवल्यास आपोआप तयार होईल)" maxlength="4" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputLocation">जिल्हा / तालुका (District/Location)</label>
+            <input type="text" id="inputLocation" class="form-input" placeholder="उदा. बारामती, पुणे" />
+          </div>
+        </div>
+
+        <!-- 2. Academic & Credentials -->
+        <div class="form-section-title" style="margin-top:10px">
+          <span>🎓</span>
+          <span>२. शिक्षण व तज्ज्ञता (Credentials & Specialty)</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputQualification">उच्च शिक्षण / पदवी (Qualification) <span class="req">*</span></label>
+          <input type="text" id="inputQualification" class="form-input" placeholder="उदा. एम.एस्सी. (कृषी कीटकशास्त्र), केव्हीके" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputSpecialty">तज्ज्ञता क्षेत्र (Specialty / Area of Expertise) <span class="req">*</span></label>
+          <input type="text" id="inputSpecialty" class="form-input" placeholder="उदा. कापूस बोंडअळी, तूर व कीड व्यवस्थापन तज्ज्ञ" required />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="inputExperience">अनुभव वर्षे (Experience in Years) <span class="req">*</span></label>
+            <input type="number" id="inputExperience" class="form-input" min="1" max="50" value="5" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputRating">प्रारंभिक रेटिंग (Rating out of 5.0)</label>
+            <input type="number" id="inputRating" class="form-input" min="3.0" max="5.0" step="0.1" value="4.9" />
+          </div>
+        </div>
+
+        <!-- 3. Supported Crops Selector -->
+        <div class="form-section-title" style="margin-top:10px">
+          <span>🌿</span>
+          <span>३. सल्ला देणारी पिके (Supported Crops) <span class="req">*</span></span>
+        </div>
+        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:8px">तज्ज्ञ ज्या ज्या पिकांवर शेतकऱ्यांना अचूक मार्गदर्शन देऊ शकतात ती पिके निवडा:</p>
+
+        <div class="crop-select-grid" id="cropsSelectorGrid">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- 4. Contact & Availability -->
+        <div class="form-section-title" style="margin-top:20px">
+          <span>📞</span>
+          <span>४. संपर्क व उपलब्धता (Contact & Availability)</span>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="inputPhone">मोबाईल क्रमांक (Mobile Number)</label>
+            <input type="tel" id="inputPhone" class="form-input" placeholder="उदा. 9822012345" maxlength="10" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputEmail">ईमेल पत्ता (Email Address)</label>
+            <input type="email" id="inputEmail" class="form-input" placeholder="expert@shetivaidya.in" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputStatus">सध्याची उपलब्धता स्थिती (Availability Status)</label>
+          <select id="inputStatus" class="form-select">
+            <option value="active">उपलब्ध (Active - कॉलिंग सुरू)</option>
+            <option value="busy">व्यस्त (Busy - कॉलवर)</option>
+            <option value="on_leave">सुट्टीवर (On Leave - ऑफलाइन)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputBio">तज्ज्ञांची थोडक्यात माहिती / बायो (Bio / Notes)</label>
+          <textarea id="inputBio" class="form-textarea" placeholder="तज्ज्ञांचे संशोधन, शेतकऱ्यांसाठी उल्लेखनीय कार्य किंवा विशेष अनुभव येथे लिहा..."></textarea>
+        </div>
+
+      </form>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="btnCancelModal">रद्द करा (Cancel)</button>
+        <button type="submit" form="expertForm" class="btn btn-primary" id="btnSaveExpert">
+          <span>तज्ज्ञ जतन करा (Save Expert)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal-container" style="max-width:440px">
+      <div class="modal-header">
+        <h3 class="modal-title" style="color:var(--danger-text)">तज्ज्ञ काढून टाकावे का?</h3>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:14px;color:var(--text-secondary);margin-bottom:12px">
+          तुम्ही खात्रीने <strong id="deleteTargetName"></strong> या कृषी तज्ज्ञांची नोंद पोर्टलवरून हटवू इच्छिता का?
+        </p>
+        <p style="font-size:12px;color:var(--text-muted)">
+          ही कृती पूर्ववत करता येणार नाही. शेतकऱ्यांना यापुढे हा तज्ज्ञ मॅचिंग स्क्रीनवर दिसणार नाही.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="btnCancelDelete">रद्द करा</button>
+        <button type="button" class="btn btn-danger-outline" id="btnConfirmDelete" style="background:var(--danger-bg);border-color:var(--danger-text)">
+          होय, हटवा (Delete)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Expert Details Drawer Modal -->
+  <div class="modal-overlay" id="detailsModal">
+    <div class="modal-container" style="max-width:580px">
+      <div class="modal-header">
+        <h3 class="modal-title">कृषी तज्ज्ञ प्रोफाइल तपशील</h3>
+        <button class="btn-icon" id="btnCloseDetails" title="बंद करा">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="detailsModalBody">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Application Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+

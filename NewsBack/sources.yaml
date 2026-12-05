@@ -1,0 +1,81 @@
+# sources.yaml
+# ------------
+# Defines all news sources for the NewsBack pipeline.
+#
+# Edit this file to add or remove sources — no Python changes needed.
+# The pipeline (main.py) loads this file at startup; if it's missing it
+# falls back to its own hardcoded defaults automatically.
+#
+# rss_feeds     – RSS / Atom feed URLs parsed via feedparser
+# landing_pages – Web pages scraped for article links via BeautifulSoup
+
+rss_feeds:
+  # ── Technology & AI Feeds (High-diversity tech news) ───────────────────
+  - https://tldr.tech/api/rss/tech                      # TLDR Tech
+  - https://tldr.tech/api/rss/ai                        # TLDR AI
+  - https://techcrunch.com/feed/                        # TechCrunch
+  - https://www.theverge.com/rss/index.xml              # The Verge
+  - https://feeds.arstechnica.com/arstechnica/index     # Ars Technica
+  - https://www.wired.com/feed/rss                      # Wired
+  - https://www.engadget.com/rss.xml                    # Engadget
+  - https://www.technologyreview.com/feed/              # MIT Technology Review
+  - https://www.bleepingcomputer.com/feed/              # BleepingComputer
+  - http://rss.slashdot.org/Slashdot/slashdotMain       # Slashdot
+
+  # ── The Hindu ──────────────────────────────────────────────────────────
+  - https://www.thehindu.com/feeder/default.rss
+  - https://www.thehindu.com/business/feeder/default.rss
+  - https://www.thehindu.com/sci-tech/technology/feeder/default.rss
+  - https://www.thehindu.com/education/feeder/default.rss
+  # ── NDTV ───────────────────────────────────────────────────────────────
+  - https://feeds.feedburner.com/ndtvnews-top-stories
+  - https://feeds.feedburner.com/ndtvnews-india-news
+  - https://feeds.feedburner.com/ndtvprofit-latest
+  # ── Times of India ─────────────────────────────────────────────────────
+  - https://timesofindia.indiatimes.com/rssfeedstopstories.cms
+  - https://timesofindia.indiatimes.com/rssfeeds/1898055.cms   # business
+  - https://timesofindia.indiatimes.com/rssfeeds/66949542.cms  # tech
+  # ── Indian Express ─────────────────────────────────────────────────────
+  - https://indianexpress.com/section/india/feed/
+  - https://indianexpress.com/section/business/feed/
+  - https://indianexpress.com/section/technology/feed/
+  # ── Mint ───────────────────────────────────────────────────────────────
+  - https://www.livemint.com/rss/news
+  - https://www.livemint.com/rss/markets
+  # ── Economic Times ─────────────────────────────────────────────────────
+  - https://economictimes.indiatimes.com/rssfeedsdefault.cms
+  - https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms
+  # ── Hindustan Times ────────────────────────────────────────────────────
+  - https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml
+  # ── India Today ────────────────────────────────────────────────────────
+  - https://www.indiatoday.in/rss/home
+  # ── Scroll.in ──────────────────────────────────────────────────────────
+  - https://feeds.feedburner.com/ScrollinArticles.rss
+
+landing_pages:
+  - https://www.thehindu.com/
+  - https://www.ndtv.com/india
+  - https://timesofindia.indiatimes.com/
+  - https://indianexpress.com/
+  - https://www.livemint.com/
+  - https://www.indiatoday.in/
+
+# ── Maharashtra Marathi News Feeds ──────────────────────────────────────────
+# Curated RSS feeds delivering high-volume news in Marathi (Devanagari script)
+# from Maharashtra.
+maharashtra_rss_feeds:
+  # ── Google News Marathi (Maharashtra query) ─────────────────────────────
+  - https://news.google.com/rss/search?q=महाराष्ट्र&hl=mr&gl=IN&ceid=IN:mr
+  - https://news.google.com/rss/search?q=maharashtra+news&hl=mr&gl=IN&ceid=IN:mr
+  # ── ABP Majha ───────────────────────────────────────────────────────────
+  - https://marathi.abplive.com/news/maharashtra/feed
+  - https://marathi.abplive.com/home/feed
+  # ── TV9 Marathi ─────────────────────────────────────────────────────────
+  - https://www.tv9marathi.com/maharashtra/feed
+  - https://www.tv9marathi.com/feed
+  # ── Saam TV ─────────────────────────────────────────────────────────────
+  - https://www.saamtv.com/feed
+  # ── Lokmat ──────────────────────────────────────────────────────────────
+  - https://www.lokmat.com/rss/mumbai.xml
+  # ── Pudhari ─────────────────────────────────────────────────────────────
+  - https://pudhari.news/feed

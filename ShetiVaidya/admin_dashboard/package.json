@@ -1,0 +1,21 @@
+{
+  "name": "shetivaidya-admin-dashboard",
+  "version": "1.0.0",
+  "description": "Web-based Admin Dashboard for ShetiVaidya (शेतीवैद्य) to manage and onboard agricultural experts.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "shetivaidya",
+    "agriculture",
+    "farmer",
+    "experts",
+    "admin-dashboard",
+    "marathi"
+  ],
+  "author": "ShetiVaidya Team",
+  "license": "MIT"
+}
+

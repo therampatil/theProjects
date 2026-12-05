@@ -1,0 +1,12 @@
+feedparser
+requests
+supabase
+python-dotenv
+openai
+trafilatura
+thefuzz
+python-Levenshtein
+beautifulsoup4
+sumy
+nltk
+pyyaml

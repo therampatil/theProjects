@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #2b2d36;
+  --color-charcoal: #404040;
+  --color-canvas: #f4f6fc;
+  --color-surface: #ffffff;
+  --color-line: #dfe4f1;
+  --color-muted: #666b7d;
+  --color-brand: #3d4b94;
+  --color-brand-dark: #2e3a78;
+  --color-brand-soft: #e3eafc;
+  --color-periwinkle: #c2d3fc;
+  --color-dusk: #8e97c7;
+  --color-ok: #17794a;
+  --color-ok-soft: #dff4e8;
+  --color-warn: #8a5a00;
+  --color-warn-soft: #fbefd0;
+  --color-bad: #b3261e;
+  --color-bad-soft: #fbe4e2;
+}
+
+@layer base {
+  html { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+  html:hover, *:hover { scrollbar-color: #c3c9de transparent; }
+  body { font-family: var(--font-sans); background: var(--color-canvas); color: var(--color-ink); }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
+  ::selection { background: var(--color-periwinkle); }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}

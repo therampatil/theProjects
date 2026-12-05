@@ -1,0 +1,59 @@
+[
+  {
+    "id": "cotton",
+    "nameMarathi": "कापूस",
+    "nameEnglish": "Cotton",
+    "icon": "🌿",
+    "focusMarathi": "बोंडअळी, रसशोषक किडी व खत व्यवस्थापन"
+  },
+  {
+    "id": "soybean",
+    "nameMarathi": "सोयाबीन",
+    "nameEnglish": "Soybean",
+    "icon": "🌱",
+    "focusMarathi": "खोडकीड, पिवळा मोझॅक व तण व्यवस्थापन"
+  },
+  {
+    "id": "sugarcane",
+    "nameMarathi": "ऊस",
+    "nameEnglish": "Sugarcane",
+    "icon": "🎋",
+    "focusMarathi": "हुमणी कीड, कांडी कीड व खत नियोजन"
+  },
+  {
+    "id": "onion",
+    "nameMarathi": "कांदा",
+    "nameEnglish": "Onion",
+    "icon": "🧅",
+    "focusMarathi": "जांभळा करपा, थ्रिप्स नियंत्रण व साठवणूक"
+  },
+  {
+    "id": "wheat",
+    "nameMarathi": "गहू",
+    "nameEnglish": "Wheat",
+    "icon": "🌾",
+    "focusMarathi": "तांबेरा, उंदीर नियंत्रण व पाणी नियोजन"
+  },
+  {
+    "id": "pulses",
+    "nameMarathi": "तूर / हरभरा",
+    "nameEnglish": "Pulses (Tur/Gram)",
+    "icon": "🫘",
+    "focusMarathi": "मर रोग, घाटे अळी व फवारणी वेळापत्रक"
+  },
+  {
+    "id": "fruits",
+    "nameMarathi": "द्राक्षे / डाळिंब",
+    "nameEnglish": "Fruits (Grapes/Pomegranate)",
+    "icon": "🍇",
+    "focusMarathi": "डाऊनी, भुरी, तेल्या रोग व छाटणी मार्गदर्शन"
+  },
+  {
+    "id": "vegetables",
+    "nameMarathi": "भाजीपाला",
+    "nameEnglish": "Vegetables",
+    "icon": "🥦",
+    "focusMarathi": "टोमॅटो, मिरची, वांगी, कोबी कीड-रोग नियंत्रण"
+  }
+]
+
