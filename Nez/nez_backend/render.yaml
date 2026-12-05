@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: nez-backend
+    runtime: python
+    region: singapore  # Closest to India for low latency
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app.main:app --workers 1 --worker-class uvicorn.workers.UvicornWorker --bind 0.0.0.0:$PORT --timeout 120 --keep-alive 5
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: DATABASE_URL
+        sync: false   # Set manually in Render dashboard
+      - key: NEWS_DATABASE_URL
+        sync: false   # Set manually in Render dashboard
+      - key: SECRET_KEY
+        generateValue: true  # Render auto-generates a secure random value
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: 60
+      - key: GROQ_API_KEY
+        sync: false   # Set manually in Render dashboard
+      - key: NVIDIA_API_KEY
+        sync: false   # Set manually in Render dashboard
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false   # Set manually in Render dashboard
+      - key: GOOGLE_CLIENT_IDS
+        sync: false   # Set manually in Render dashboard
+      - key: RESEND_API_KEY
+        sync: false   # Set manually in Render dashboard
+      - key: RESEND_FROM
+        value: "Nez <noreply@mail.getnez.app>"
+      - key: APP_BASE_URL
+        sync: false   # Set to your Render service URL once created

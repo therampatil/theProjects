@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/nez_widget_background"
+    android:orientation="vertical">
+
+    <!-- ── Card Header Band ─────────────────────────────────── -->
+    <LinearLayout
+        android:id="@+id/header_band"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/nez_widget_header_band"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="8dp">
+
+        <!-- Nez App Logo Circle (tap opens app) -->
+        <FrameLayout
+            android:id="@+id/btn_open_app"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:background="@drawable/nez_widget_circle_badge">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="N"
+                android:textColor="#000000"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </FrameLayout>
+
+        <!-- Category Name (e.g. BUSINESS / MAHARASHTRA) -->
+        <TextView
+            android:id="@+id/widget_category"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="7dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="TOP STORY"
+            android:textColor="#FFFFFF"
+            android:textSize="9.5sp"
+            android:textStyle="bold" />
+
+        <!-- Dedicated Feed Switch Toggle Pill (Tap to toggle Top vs Maharashtra) -->
+        <TextView
+            android:id="@+id/btn_toggle_feed"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/nez_widget_toggle_pill"
+            android:gravity="center"
+            android:paddingStart="7dp"
+            android:paddingTop="2.5dp"
+            android:paddingEnd="7dp"
+            android:paddingBottom="2.5dp"
+            android:text="⚡ MH NEWS"
+            android:textColor="#FF6E57"
+            android:textSize="9sp"
+            android:textStyle="bold" />
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- Interactive Horizontal Carousel Navigation -->
+        <!-- Prev Button (Large touch target) -->
+        <TextView
+            android:id="@+id/btn_prev"
+            android:layout_width="32dp"
+            android:layout_height="26dp"
+            android:background="@drawable/nez_widget_nav_button"
+            android:gravity="center"
+            android:text="‹"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <!-- Index Badge (e.g. 1/12) -->
+        <TextView
+            android:id="@+id/widget_index"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:layout_marginEnd="5dp"
+            android:background="@drawable/nez_widget_counter_badge"
+            android:paddingStart="7dp"
+            android:paddingTop="3dp"
+            android:paddingEnd="7dp"
+            android:paddingBottom="3dp"
+            android:text="1/12"
+            android:textColor="#FFFFFF"
+            android:textSize="9.5sp"
+            android:textStyle="bold" />
+
+        <!-- Next Button (Large touch target) -->
+        <TextView
+            android:id="@+id/btn_next"
+            android:layout_width="32dp"
+            android:layout_height="26dp"
+            android:background="@drawable/nez_widget_nav_button"
+            android:gravity="center"
+            android:text="›"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- ── Card Body (Tap opens article) ─────────────────────── -->
+    <LinearLayout
+        android:id="@+id/card_body"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingStart="14dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="8dp">
+
+        <!-- Title Row with signature yellow accent bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/accent_bar"
+                android:layout_width="4dp"
+                android:layout_height="match_parent"
+                android:minHeight="32dp"
+                android:layout_marginEnd="9dp"
+                android:background="@drawable/nez_widget_accent_bar" />
+
+            <TextView
+                android:id="@+id/widget_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:lineSpacingExtra="1dp"
+                android:maxLines="3"
+                android:text="Latest Top Headlines from Nez Wire"
+                android:textColor="#FFFFFF"
+                android:textSize="13.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Article Image Thumbnail (shown when image exists) -->
+        <ImageView
+            android:id="@+id/widget_image"
+            android:layout_width="match_parent"
+            android:layout_height="96dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="4dp"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+
+        <!-- Summary / Overview Snippet -->
+        <TextView
+            android:id="@+id/widget_summary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="Tap to explore 360° news perspectives, unbiased coverage, and verified facts."
+            android:textColor="#A6A6B2"
+            android:textSize="10.5sp" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Thin Divider -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="5dp"
+            android:background="#24242E" />
+
+        <!-- Bottom Meta & Read Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/widget_meta"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Nez Wire • Just now"
+                android:textColor="#8E8E98"
+                android:textSize="9.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btn_read_story"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:text="READ ON NEZ ➔"
+                android:textColor="#FF5238"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
